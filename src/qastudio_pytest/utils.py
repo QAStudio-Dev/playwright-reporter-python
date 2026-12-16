@@ -14,7 +14,7 @@ def extract_test_case_id(item: Any) -> Optional[str]:
     Checks in order:
     1. @pytest.mark.qastudio_id marker
     2. Test name pattern (test_QA123_name or test_name_QA123)
-    3. Docstring pattern (QAStudio ID: QA-123)
+    3. Docstring pattern (QAStudio ID: QA-123 or QA Studio ID: QA-123)
     """
     # Check for qastudio_id marker
     marker = item.get_closest_marker("qastudio_id")
@@ -28,10 +28,10 @@ def extract_test_case_id(item: Any) -> Optional[str]:
     if match:
         return f"QA-{match.group(1)}"
 
-    # Check docstring
+    # Check docstring — accept contiguous QAStudio and spaced QA Studio
     if item.function.__doc__:
         doc = item.function.__doc__
-        match = re.search(r"QAStudio\s+ID:\s*(QA[-_]?\d+)", doc, re.IGNORECASE)
+        match = re.search(r"QA\s*Studio\s+ID:\s*(QA[-_]?\d+)", doc, re.IGNORECASE)
         if match:
             test_id = match.group(1).upper()
             # Normalize to QA-123 format

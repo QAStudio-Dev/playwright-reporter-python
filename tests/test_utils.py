@@ -69,6 +69,18 @@ def test_extract_test_case_id_from_docstring():
     assert extract_test_case_id(item) == "QA-789"
 
 
+def test_extract_test_case_id_from_spaced_docstring():
+    """Test extracting a test case ID from a QA Studio ID docstring."""
+    doc = """
+    Test something.
+
+    QA Studio ID: QA-789
+    """
+    item = MockItem("test_something", doc=doc)
+
+    assert extract_test_case_id(item) == "QA-789"
+
+
 def test_extract_test_case_id_returns_none():
     """Test that None is returned when no ID found."""
     item = MockItem("test_something")
