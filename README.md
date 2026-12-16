@@ -1,10 +1,14 @@
-# QAStudio pytest Plugin
+# QA Studio pytest Plugin
 
-A pytest plugin that integrates with [QAStudio.dev](https://qastudio.dev) test management platform.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/QAStudio-Dev/playwright-reporter-python/4484fd1e7e9e251b1ec30d5976c4352d515c6304/docs/qa-logo.svg" alt="QA Studio Logo" width="300">
+</div>
+
+A pytest plugin that integrates with [QA Studio](https://qastudio.dev) test management platform. <!-- pragma: allowlist secret -->
 
 ## Features
 
-- 🔄 Automatic test result reporting to QAStudio.dev
+- 🔄 Automatic test result reporting to QA Studio
 - 📊 Real-time test run tracking
 - 🏷️ Test case linking via markers or test IDs
 - 📸 Screenshot and attachment support
@@ -53,7 +57,7 @@ pytest --qastudio-api-url=https://qastudio.dev/api \
 
 ## Usage
 
-### Linking Tests to QAStudio Test Cases
+### Linking Tests to QA Studio Test Cases
 
 #### Method 1: Using pytest markers
 
@@ -80,7 +84,7 @@ def test_login():
     """
     Test user login functionality
 
-    QAStudio ID: QA-123
+    QA Studio ID: QA-123
     """
     assert user.login("user", "pass")
 ```
@@ -101,7 +105,7 @@ def test_important_feature():
 
 | Option | Environment Variable | Description | Default |
 |--------|---------------------|-------------|---------|
-| `qastudio_api_url` | `QASTUDIO_API_URL` | QAStudio.dev API URL | `https://qastudio.dev/api` |
+| `qastudio_api_url` | `QASTUDIO_API_URL` | QA Studio API URL | `https://qastudio.dev/api` | <!-- pragma: allowlist secret -->
 | `qastudio_api_key` | `QASTUDIO_API_KEY` | API authentication key | Required |
 | `qastudio_project_id` | `QASTUDIO_PROJECT_ID` | Project ID | Required |
 | `qastudio_environment` | `QASTUDIO_ENVIRONMENT` | Environment name | `default` |
@@ -228,7 +232,7 @@ pytest -v
 ```
 
 The example demonstrates:
-- ✅ Testing the QAStudio.dev website
+- ✅ Testing the QA Studio website
 - ✅ Automatic screenshot capture
 - ✅ Playwright trace recording (`.zip` files)
 - ✅ Integration with qastudio-pytest reporter
