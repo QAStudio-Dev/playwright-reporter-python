@@ -1,7 +1,7 @@
 # QA Studio pytest Plugin
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/QAStudio-Dev/playwright-reporter-python/4484fd1e7e9e251b1ec30d5976c4352d515c6304/docs/qa-logo.svg" alt="QA Studio Logo" width="300">
+  <img src="docs/qa-logo.svg" alt="QA Studio Logo" width="300">
 </div>
 
 A pytest plugin that integrates with [QA Studio](https://qastudio.dev) test management platform. <!-- pragma: allowlist secret -->
