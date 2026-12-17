@@ -1,0 +1,18 @@
+# Policy for QA Studio Review on the pytest reporter package.
+ignore:
+  - "dist/**"
+  - "build/**"
+  - "**/*.egg-info/**"
+  - "venv/**"
+  - "coverage/**"
+  - "examples/**"
+  - "**/*.lock"
+  - "**/package-lock.json"
+guidance: |
+  pytest plugin hooks: pytest_configure, pytest_sessionstart (tryfirst), pytest_runtest_makereport (hookwrapper), pytest_sessionfinish (trylast).
+  Collect results on the call phase only. silent defaults to True; API failures must not raise into the session.
+  Auth header is Authorization: Bearer <api_key>. Do not log API keys.
+  Prefix user-facing errors with [QAStudio.dev]. Keep payload shapes compatible with the TypeScript reporter and Studio public API.
+  Config precedence: CLI > pytest.ini > environment variables. Keep ReporterConfig defaults aligned with docs.
+minSeverity: medium
+maxComments: 5
